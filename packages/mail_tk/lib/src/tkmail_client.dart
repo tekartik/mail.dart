@@ -16,8 +16,9 @@ void _log(Object? message) {
   print(message);
 }
 
-/// The keys whose value is a secret, never logged.
-const _secretKeys = {'secretAccessKey'};
+/// The keys whose value is a secret, never logged: the AWS secret of the
+/// aws_ses flavour, the bearer key of a contaktly server service.
+const _secretKeys = {'secretAccessKey', 'key'};
 
 /// A copy of [value] with the secrets replaced by `***`, for the debug log.
 Object? _redactSecrets(Object? value) {

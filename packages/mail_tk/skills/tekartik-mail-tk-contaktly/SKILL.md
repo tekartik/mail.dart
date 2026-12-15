@@ -49,6 +49,14 @@ The shared wire model and client base are described in the
   TkmailContaktlyServiceOptions(serviceId: ..., encPaths: [...], encode:
   ...))`. Every command is POSTed to that same `uri` (no path is appended);
   the body carries `app`, `command` and `data`.
+* A **server service** (a contaktly service whose recipients come from the
+  message, for a backend that mails its users):
+  `TkmailContaktlyServiceOptions.serverKey(serviceId: ..., key: ...)`. The
+  bearer key is a secret of the caller's server (an environment variable of
+  its functions, never a client build); each `sendMail` is one request with
+  the key, no timestamp, no `enc`. The service fixes the sender and its
+  limits (recipients per message, messages a day); the debug log shows the
+  key as `***`.
 * `encPaths` are dot separated paths inside the `ApiSendMailQueryContaktly`
   model (`'timestamp'`, `'serviceId'`, `'message.subject'`,
   `'message.to.0.email'`; an integer part is a list index). The values found

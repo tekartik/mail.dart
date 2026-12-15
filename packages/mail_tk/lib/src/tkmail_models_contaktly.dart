@@ -46,8 +46,11 @@ class ApiSendMailQueryContaktly extends CvModelBase {
   /// Enc
   final enc = CvField<String>('enc');
 
+  /// The bearer key of a server service (no timestamp, no enc then).
+  final key = CvField<String>('key');
+
   @override
-  CvFields get fields => [timestamp, serviceId, message, enc];
+  CvFields get fields => [timestamp, serviceId, message, enc, key];
 }
 
 /// Base request
